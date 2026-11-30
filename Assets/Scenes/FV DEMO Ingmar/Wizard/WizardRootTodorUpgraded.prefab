@@ -87,10 +87,11 @@ MonoBehaviour:
   facingDirection: 1
   targetPoint: {fileID: 325111080236345537, guid: 011884cb52f5058499d59736d762586a, type: 3}
   enemyTag: Enemy
+  secondEnemyTag: BombEnemy
   attackRange: 5
   projectilePrefab: {fileID: 336754060067766669, guid: 46bdb991196f70e40a86c821d90bbb35, type: 3}
   firePoint: {fileID: 631757413115509826}
-  fireRate: 0.5
+  fireRate: 0.25
   fireDelay: 0.3
   animator: {fileID: 7906510304515020113}
   projectileType: 1

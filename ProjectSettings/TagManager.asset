@@ -10,6 +10,7 @@ TagManager:
   - EnemyHitPoint
   - EnemyBomber
   - BombEnemy
+  - BossHealthBar
   layers:
   - Default
   - TransparentFX

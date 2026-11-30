@@ -30,6 +30,8 @@ public class WaveSpawner : MonoBehaviour
     public Image clock;
     public TextMeshProUGUI wavecounter;
     public GameObject waveGrayedOut;
+    public GameObject bossHealtbar;
+    public GameObject waveButton;
 
     [Header("Object To Disable")]
     [SerializeField] private GameObject objectToDisable;
@@ -123,8 +125,10 @@ foreach (GameObject enemy in wave.enemies)
         if(currentWave+1 == waveToShowPanel)
         {
           tutorialButton.SetActive(true);
+          bossHealtbar.SetActive(true);
+          waveButton.SetActive(false);
         }
-     
+
         wavecounter.text ="Wave " +wavenumber+"/"+maxwaves;
         clock.fillAmount = clocktime / maxClockTime;
         if (clocktime == 0)
