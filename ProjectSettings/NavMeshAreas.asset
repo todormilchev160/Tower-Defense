@@ -11,13 +11,13 @@ NavMeshProjectSettings:
     cost: 1
   - name: Jump
     cost: 2
-  - name: Unwalkable
+  - name: Shortcut1
     cost: 1
-  - name: 
+  - name: Shortcut2
     cost: 1
-  - name: 
+  - name: Shortcut3
     cost: 1
-  - name: 
+  - name: Shortcut4
     cost: 1
   - name: 
     cost: 1
