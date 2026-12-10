@@ -12,6 +12,7 @@ public float ExtraSpawnDelay => extraSpawnDelay;
     [SerializeField] private float maxHealth = 10;
     private float health;
     [SerializeField] private bool isLastEnemy;
+    [SerializeField]private bool boss;
     [SerializeField] private int amountOfMoney;
     public Image healthbarFill;
     public TextMeshProUGUI damageText;
@@ -23,6 +24,8 @@ public float ExtraSpawnDelay => extraSpawnDelay;
     void Start()
     {
         health = maxHealth;
+        if(boss)
+        healthbarFill=GameObject.FindWithTag("BossHealthBar").GetComponent<Image>();
     }
 
     public void TakeDamage(float damage)
@@ -45,7 +48,7 @@ public float ExtraSpawnDelay => extraSpawnDelay;
         {
             SceneManager.LoadScene(victoryScene);
         }
-        animator.SetTrigger("Die");
+      
         GameManager.currency += amountOfMoney;
 
         isDead = true;

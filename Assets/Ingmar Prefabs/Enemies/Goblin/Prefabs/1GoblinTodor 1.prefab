@@ -190,14 +190,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 781b5d9ad94f00247883cc6b649f5de8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  extraSpawnDelay: 0
+  extraSpawnDelay: 0.5
   maxHealth: 10
   isLastEnemy: 0
   amountOfMoney: 8
-  healthbarFill: {fileID: 0}
-  damageText: {fileID: 0}
+  healthbarFill: {fileID: 6813338053066823352}
+  damageText: {fileID: 1438366938519081660}
   damagefeedbacktime: 1
-  animator: {fileID: 0}
+  animator: {fileID: 8854864438585121183}
   victoryScene: 
   bigEnemy: 0
 --- !u!1 &1053708213700355643
@@ -267,7 +267,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e8fb8a417d043a488d1caa80fc9d097, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDamageBase
-  damageDealtOnBase: 2
+  damageDealtOnBase: 6
 --- !u!1 &1103477242640780717
 GameObject:
   m_ObjectHideFlags: 0
@@ -870,5 +870,10 @@ PrefabInstance:
 --- !u!4 &5720246892791840146 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9097180770791716958, guid: d69c0a035cfd2d946b49763b0b5afbaf, type: 3}
+  m_PrefabInstance: {fileID: 3557223081320531404}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &8854864438585121183 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5458089799190879315, guid: d69c0a035cfd2d946b49763b0b5afbaf, type: 3}
   m_PrefabInstance: {fileID: 3557223081320531404}
   m_PrefabAsset: {fileID: 0}
