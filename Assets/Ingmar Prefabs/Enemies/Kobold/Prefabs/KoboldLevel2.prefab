@@ -208,6 +208,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyWalk
   destinationTag: EnemyDestination
+  availableAreas:
+  - Shortcut1
+  - Shortcut2
+  - Shortcut3
+  - Shortcut4
+  areaSelectionChance: 0.5
 --- !u!114 &3495945575708116933
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -267,9 +273,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   extraSpawnDelay: 0
-  maxHealth: 5
+  maxHealth: 6
   isLastEnemy: 0
-  amountOfMoney: 5
+  boss: 0
+  amountOfMoney: 3
   healthbarFill: {fileID: 3505770434804920049}
   damageText: {fileID: 1316672926223078656}
   damagefeedbacktime: 1
