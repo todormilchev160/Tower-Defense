@@ -12,7 +12,7 @@ public class BaseHealth : MonoBehaviour
     public int moneyAfterDowngrade;
     [SerializeField]private float maxHealth=100;
     private EnemyDamageBase enemyDamageBase;
-    private string deathScene;
+    public string deathScene;
     private EnemyHealth enemy;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -28,10 +28,8 @@ public class BaseHealth : MonoBehaviour
     {
 
         enemyDamageBase=other.GetComponent<EnemyDamageBase>();
-        enemy=other.GetComponentInParent<EnemyHealth>();
-
+        Destroy(other.transform.parent);          
         baseHealth-=enemyDamageBase.damageDealtOnBase;
-          enemy.Die();
         if(baseHealth<=0)
         {
             SceneManager.LoadScene(deathScene);
