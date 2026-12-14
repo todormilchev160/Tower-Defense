@@ -38490,6 +38490,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 421326896}
     - target: {fileID: 8888153869527662224, guid: 011884cb52f5058499d59736d762586a, type: 3}
+      propertyPath: deathScene
+      value: DeathScene
+      objectReference: {fileID: 0}
+    - target: {fileID: 8888153869527662224, guid: 011884cb52f5058499d59736d762586a, type: 3}
       propertyPath: amountOfHealthIncreasedOnUpgrade
       value: 20
       objectReference: {fileID: 0}
@@ -128354,7 +128358,7 @@ MonoBehaviour:
   - enemies:
     - {fileID: 605666533674246333, guid: cbe5ae493a258fd4580c5af1cdb93fd6, type: 3}
     - {fileID: 605666533674246333, guid: cbe5ae493a258fd4580c5af1cdb93fd6, type: 3}
-    - {fileID: 605666533674246333, guid: 870fe0e765e83884e8fdc4063b63fc90, type: 3}
+    - {fileID: 605666533674246333, guid: cbe5ae493a258fd4580c5af1cdb93fd6, type: 3}
     - {fileID: 605666533674246333, guid: cbe5ae493a258fd4580c5af1cdb93fd6, type: 3}
     - {fileID: 605666533674246333, guid: cbe5ae493a258fd4580c5af1cdb93fd6, type: 3}
     - {fileID: 605666533674246333, guid: cbe5ae493a258fd4580c5af1cdb93fd6, type: 3}
@@ -128524,8 +128528,11 @@ MonoBehaviour:
   clock: {fileID: 6874712186839041528}
   wavecounter: {fileID: 1049174212}
   waveGrayedOut: {fileID: 951718255}
-  bossHealtbar: {fileID: 0}
   waveButton: {fileID: 0}
+  bossWaves:
+  - waveNumber: 8
+    healthBarObject: {fileID: 0}
+    healthBarFill: {fileID: 0}
   objectToDisable: {fileID: 1278012343}
   panel: {fileID: 0}
   waveToShowPanel: 10

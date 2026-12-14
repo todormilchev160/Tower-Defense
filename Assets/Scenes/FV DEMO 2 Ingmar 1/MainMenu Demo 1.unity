@@ -429,6 +429,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: MainMenuUI
       objectReference: {fileID: 0}
+    - target: {fileID: 2484394308834227080, guid: 21e5529b7ad3a7e43b5c080f71c75356, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: Level 1 Final Version
+      objectReference: {fileID: 0}
     - target: {fileID: 2981966703818667744, guid: 21e5529b7ad3a7e43b5c080f71c75356, type: 3}
       propertyPath: m_Pivot.x
       value: 0

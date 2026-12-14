@@ -1,9 +1,9 @@
+
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using System.Linq;
-using System.Collections.Generic;
+
 public class WaveSpawner : MonoBehaviour
 {
     [System.Serializable]
@@ -16,6 +16,14 @@ public class WaveSpawner : MonoBehaviour
         public float timeBetweenEnemies = 1f;
     }
 
+    [System.Serializable]
+    public class BossWave
+    {
+        public int waveNumber;
+        public GameObject healthBarObject;
+        public Image healthBarFill;
+    }
+
     [Header("Waves")]
     public Wave[] waves;
 
@@ -26,53 +34,73 @@ public class WaveSpawner : MonoBehaviour
     public Transform leftSpawnPoint;
     public Transform rightSpawnPoint;
 
-    [Header("UI elements")]
+    [Header("UI Elements")]
     public Image clock;
     public TextMeshProUGUI wavecounter;
     public GameObject waveGrayedOut;
-    public GameObject bossHealtbar;
     public GameObject waveButton;
+
+    [Header("Boss Waves")]
+    public BossWave[] bossWaves;
 
     [Header("Object To Disable")]
     [SerializeField] private GameObject objectToDisable;
+
     [Header("Orc Tutorial")]
     public GameObject panel;
-    public int waveToShowPanel=2;
+    public int waveToShowPanel = 2;
     public NewCameraMovement camera;
     public GameObject gameUI;
     public GameObject tutorialButton;
     public GameObject dialogueWindow;
 
     public static float clocktime;
+
     private float maxClockTime;
     private int currentWave = 0;
     private bool clockrunout = false;
     private bool clockticking = false;
     private int wavenumber = 0;
     private int maxwaves;
-    
+
+    private EnemyHealth activeBoss;
+    private BossWave activeBossWave;
 
     void Start()
     {
-        maxwaves=waves.Length;
+        maxwaves = waves.Length;
         clocktime = timeBetweenWaves;
         maxClockTime = timeBetweenWaves;
+
+        // Hide all boss health bars at the beginning.
+        foreach (BossWave bossWave in bossWaves)
+        {
+            if (bossWave.healthBarObject != null)
+                bossWave.healthBarObject.SetActive(false);
+        }
+
+        waveButton.SetActive(true);
+
         StartCoroutine(StartWaves());
     }
 
     IEnumerator StartWaves()
-    { 
+    {
         if (objectToDisable != null)
         {
             objectToDisable.SetActive(false);
         }
+
         while (currentWave < waves.Length)
         {
             waveGrayedOut.SetActive(false);
+
             if (currentWave != 0)
             {
                 clockticking = true;
+
                 yield return new WaitUntil(() => clockrunout);
+
                 clockticking = false;
             }
 
@@ -88,51 +116,116 @@ public class WaveSpawner : MonoBehaviour
     IEnumerator SpawnWave(Wave wave)
     {
         waveGrayedOut.SetActive(true);
-foreach (GameObject enemy in wave.enemies)
-{
-    EnemyHealth enemyHealth = enemy.GetComponent<EnemyHealth>();
 
-    float extraDelay = enemyHealth != null
-        ? enemyHealth.ExtraSpawnDelay
-        : 0f;
+        foreach (GameObject enemy in wave.enemies)
+        {
+            if (enemy == null)
+                continue;
 
-    yield return new WaitForSeconds(
-        wave.timeBetweenEnemies + extraDelay
-    );
-       if (enemy != null)
+            EnemyHealth enemyHealth =
+                enemy.GetComponent<EnemyHealth>();
+
+            float extraDelay = enemyHealth != null
+                ? enemyHealth.ExtraSpawnDelay
+                : 0f;
+
+            yield return new WaitForSeconds(
+                wave.timeBetweenEnemies + extraDelay
+            );
+
+            float randomX = Random.Range(
+                leftSpawnPoint.position.x,
+                rightSpawnPoint.position.x
+            );
+
+            Vector3 spawnPosition = new Vector3(
+                randomX,
+                leftSpawnPoint.position.y,
+                leftSpawnPoint.position.z
+            );
+
+            GameObject spawnedEnemy = Instantiate(
+                enemy,
+                spawnPosition,
+                leftSpawnPoint.rotation
+            );
+
+            EnemyHealth spawnedHealth =
+                spawnedEnemy.GetComponent<EnemyHealth>();
+
+            // Check whether the spawned enemy is a boss.
+            if (spawnedHealth != null && spawnedHealth.IsBoss)
             {
-                float randomX = Random.Range(
-                    leftSpawnPoint.position.x,
-                    rightSpawnPoint.position.x
-                );
-
-                Vector3 spawnPosition = new Vector3(
-                    randomX,
-                    leftSpawnPoint.position.y,
-                    leftSpawnPoint.position.z
-                );
-
-                Instantiate(
-                    enemy,
-                    spawnPosition,
-                    leftSpawnPoint.rotation
-                );
+                ActivateBossHealthBar(spawnedHealth);
             }
-}
+        }
+    }
+
+    void ActivateBossHealthBar(EnemyHealth boss)
+    {
+        foreach (BossWave bossWave in bossWaves)
+        {
+            if (bossWave.waveNumber != currentWave + 1)
+                continue;
+
+            // Prevent two bosses from sharing the UI.
+            if (activeBoss != null)
+            {
+                Debug.LogWarning("Another boss is still active.");
+                return;
+            }
+
+            activeBoss = boss;
+            activeBossWave = bossWave;
+
+            waveButton.SetActive(false);
+
+            bossWave.healthBarObject.SetActive(true);
+            bossWave.healthBarFill.fillAmount = 1f;
+
+            boss.AssignBossHealthBar(
+                bossWave.healthBarFill,
+                this
+            );
+
+            return;
+        }
+
+        Debug.LogWarning(
+            "No boss health bar assigned for wave "
+            + (currentWave + 1)
+        );
+    }
+
+    public void OnBossDeath(EnemyHealth boss)
+    {
+        if (boss != activeBoss)
+            return;
+
+        if (activeBossWave != null)
+        {
+            activeBossWave.healthBarObject.SetActive(false);
+        }
+
+        activeBoss = null;
+        activeBossWave = null;
+
+        waveButton.SetActive(true);
     }
 
     void Update()
     {
-        if(currentWave+1 == waveToShowPanel)
+        if (currentWave + 1 == waveToShowPanel)
         {
-          tutorialButton.SetActive(true);
-          bossHealtbar.SetActive(true);
-          waveButton.SetActive(false);
+            tutorialButton.SetActive(true);
         }
 
-        wavecounter.text ="Wave " +wavenumber+"/"+maxwaves;
+        wavecounter.text =
+            "Wave " + wavenumber + "/" + maxwaves;
+
         clock.fillAmount = clocktime / maxClockTime;
-        if (clocktime == 0)
+
+        if (clocktime <= 0)
         {
             clockrunout = true;
         }
@@ -143,13 +236,14 @@ foreach (GameObject enemy in wave.enemies)
 
         if (clockticking)
         {
-            clocktime--;
+            clocktime = Mathf.Max(0, clocktime - 1);
         }
         else
         {
             clocktime = maxClockTime;
         }
     }
+
     public void DismissPanel()
     {
         gameUI.SetActive(true);
@@ -157,6 +251,7 @@ foreach (GameObject enemy in wave.enemies)
         camera.enabled = true;
         Time.timeScale = 1f;
     }
+
     public void ShowTutorialPanel()
     {
         gameUI.SetActive(false);

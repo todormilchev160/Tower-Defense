@@ -132,6 +132,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyWalk
   destinationTag: EnemyDestination
+  availableAreas:
+  - areaName: Shortcut1
+    weight: 50
+  - areaName: Shortcut2
+    weight: 20
+  - areaName: Shortcut3
+    weight: 20
+  - areaName: Shortcut4
+    weight: 10
+  areaSelectionChance: 0.5
 --- !u!114 &3495945575708116933
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -199,7 +209,7 @@ MonoBehaviour:
   damageText: {fileID: 7492083625610731871}
   damagefeedbacktime: 1
   animator: {fileID: 4771926865610459132}
-  victoryScene: VictoryScene
+  victoryScene: Level 1 1
   bigEnemy: 1
 --- !u!1 &4317180787777947153
 GameObject:
