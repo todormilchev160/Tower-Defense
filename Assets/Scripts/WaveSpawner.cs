@@ -1,4 +1,3 @@
-
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
@@ -22,6 +21,10 @@ public class WaveSpawner : MonoBehaviour
         public int waveNumber;
         public GameObject healthBarObject;
         public Image healthBarFill;
+
+        [Header("Boss Dialogue")]
+        public GameObject dialoguePanel;
+        public float dialogueDuration = 2f;
     }
 
     [Header("Waves")]
@@ -52,8 +55,6 @@ public class WaveSpawner : MonoBehaviour
     public NewCameraMovement camera;
     public GameObject gameUI;
     public GameObject tutorialButton;
-    public GameObject dialogueWindow;
-
     public static float clocktime;
 
     private float maxClockTime;
@@ -65,6 +66,7 @@ public class WaveSpawner : MonoBehaviour
 
     private EnemyHealth activeBoss;
     private BossWave activeBossWave;
+    private Coroutine bossDialogueCoroutine;
 
     void Start()
     {
@@ -72,11 +74,14 @@ public class WaveSpawner : MonoBehaviour
         clocktime = timeBetweenWaves;
         maxClockTime = timeBetweenWaves;
 
-        // Hide all boss health bars at the beginning.
+        // Hide all boss health bars and dialogue panels.
         foreach (BossWave bossWave in bossWaves)
         {
             if (bossWave.healthBarObject != null)
                 bossWave.healthBarObject.SetActive(false);
+
+            if (bossWave.dialoguePanel != null)
+                bossWave.dialoguePanel.SetActive(false);
         }
 
         waveButton.SetActive(true);
@@ -153,7 +158,6 @@ public class WaveSpawner : MonoBehaviour
             EnemyHealth spawnedHealth =
                 spawnedEnemy.GetComponent<EnemyHealth>();
 
-            // Check whether the spawned enemy is a boss.
             if (spawnedHealth != null && spawnedHealth.IsBoss)
             {
                 ActivateBossHealthBar(spawnedHealth);
@@ -168,16 +172,23 @@ public class WaveSpawner : MonoBehaviour
             if (bossWave.waveNumber != currentWave + 1)
                 continue;
 
-            // Prevent two bosses from sharing the UI.
             if (activeBoss != null)
             {
                 Debug.LogWarning("Another boss is still active.");
                 return;
             }
 
+            if (bossWave.healthBarObject == null ||
+                bossWave.healthBarFill == null)
+            {
+                Debug.LogWarning("Boss health bar is not assigned.");
+                return;
+            }
+
             activeBoss = boss;
             activeBossWave = bossWave;
 
+            // Replace the wave button with the boss health bar.
             waveButton.SetActive(false);
 
             bossWave.healthBarObject.SetActive(true);
@@ -188,6 +199,14 @@ public class WaveSpawner : MonoBehaviour
                 this
             );
 
+            // Show the boss's individual dialogue panel.
+            if (bossWave.dialoguePanel != null)
+            {
+                bossDialogueCoroutine = StartCoroutine(
+                    ShowBossDialogue(bossWave)
+                );
+            }
+
             return;
         }
 
@@ -197,19 +216,43 @@ public class WaveSpawner : MonoBehaviour
         );
     }
 
+    IEnumerator ShowBossDialogue(BossWave bossWave)
+    {
+        bossWave.dialoguePanel.SetActive(true);
+
+        yield return new WaitForSecondsRealtime(
+            bossWave.dialogueDuration
+        );
+
+        bossWave.dialoguePanel.SetActive(false);
+
+        bossDialogueCoroutine = null;
+    }
+
     public void OnBossDeath(EnemyHealth boss)
     {
         if (boss != activeBoss)
             return;
 
+        if (bossDialogueCoroutine != null)
+        {
+            StopCoroutine(bossDialogueCoroutine);
+            bossDialogueCoroutine = null;
+        }
+
         if (activeBossWave != null)
         {
-            activeBossWave.healthBarObject.SetActive(false);
+            if (activeBossWave.healthBarObject != null)
+                activeBossWave.healthBarObject.SetActive(false);
+
+            if (activeBossWave.dialoguePanel != null)
+                activeBossWave.dialoguePanel.SetActive(false);
         }
 
         activeBoss = null;
         activeBossWave = null;
 
+        // Restore the Start Wave button.
         waveButton.SetActive(true);
     }
 
