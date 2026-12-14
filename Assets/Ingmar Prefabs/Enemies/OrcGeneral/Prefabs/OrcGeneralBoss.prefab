@@ -196,9 +196,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 781b5d9ad94f00247883cc6b649f5de8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  extraSpawnDelay: 0
+  extraSpawnDelay: 1
   maxHealth: 60
-  isLastEnemy: 1
+  isLastEnemy: 0
   boss: 1
   amountOfMoney: 70
   healthbarFill: {fileID: 4828452952291847720}

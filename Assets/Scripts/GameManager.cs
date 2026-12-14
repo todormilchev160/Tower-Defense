@@ -8,9 +8,14 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI currencyText;
     public GameObject waveSpawner;
     private int timespressed=0;
+    public int level;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        if(level==2)
+        {
+            currency+=300;
+        }
         
     }
 

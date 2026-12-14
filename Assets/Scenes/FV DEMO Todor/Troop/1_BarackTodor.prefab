@@ -1321,7 +1321,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Barracks
   troopPrefab: {fileID: 512511040866667331, guid: 92d3b64b66b7d23479368d65933c0129, type: 3}
-  spawnInterval: 10
+  spawnInterval: 15
   intervalBetweenFirstSpawn: 1
   maxTroops: 2
   navMeshSearchDistance: 635.5
