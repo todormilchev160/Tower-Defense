@@ -132,6 +132,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyWalk
   destinationTag: EnemyDestination
+  availableAreas:
+  - Shortcut1
+  - Shortcut2
+  - Shortcut3
+  - Shortcut4
+  areaSelectionChance: 0.5
 --- !u!114 &3495945575708116933
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -190,9 +196,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 781b5d9ad94f00247883cc6b649f5de8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  extraSpawnDelay: 0
+  extraSpawnDelay: 0.5
   maxHealth: 10
   isLastEnemy: 0
+  boss: 0
   amountOfMoney: 8
   healthbarFill: {fileID: 6813338053066823352}
   damageText: {fileID: 1438366938519081660}
@@ -213,7 +220,7 @@ GameObject:
   - component: {fileID: 4841163462848449676}
   m_Layer: 3
   m_Name: GameObject
-  m_TagString: EnemyBomber
+  m_TagString: BombEnemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

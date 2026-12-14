@@ -74,7 +74,7 @@ public class TowerUIManager : MonoBehaviour
 
     void Start()
     {
-
+   
         troopPriceText.text = "" + troopPrice;
         hoverActivation = GetComponentInParent<HoverActivation>();
         troopUpgradePrice2 = troopUpgradePrice;

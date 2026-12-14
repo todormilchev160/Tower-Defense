@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5255831081408778649}
   - component: {fileID: 4192827767134187591}
   - component: {fileID: 441127872941771743}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: 1_SwordtroopTodor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -90,7 +90,7 @@ GameObject:
   - component: {fileID: 1225052382654616190}
   - component: {fileID: 7007840967499184745}
   - component: {fileID: 7392791039790439953}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube.309
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -180,7 +180,7 @@ GameObject:
   - component: {fileID: 578624948147133380}
   - component: {fileID: 7269826839742787880}
   - component: {fileID: 5531012818164294765}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube.432
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -269,7 +269,7 @@ GameObject:
   m_Component:
   - component: {fileID: 491405876789583693}
   - component: {fileID: 7543674719918018262}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: EliteTroop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -327,7 +327,7 @@ GameObject:
   - component: {fileID: 8399980828833908616}
   - component: {fileID: 3362633352444434764}
   - component: {fileID: 1878318500090260535}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube.433
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -415,7 +415,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2945875834234103223}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: ArmL
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -449,7 +449,7 @@ GameObject:
   - component: {fileID: 6517668761012426330}
   - component: {fileID: 1213736041528145925}
   - component: {fileID: 7410990452070470312}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Healthbar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -525,7 +525,7 @@ GameObject:
   - component: {fileID: 9146150808746370094}
   - component: {fileID: 6642337625050475386}
   - component: {fileID: 1550343408675851976}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube.431
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -615,7 +615,7 @@ GameObject:
   - component: {fileID: 2590518787856810958}
   - component: {fileID: 3195835327250860690}
   - component: {fileID: 8897681577794200926}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube.308
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -705,7 +705,7 @@ GameObject:
   - component: {fileID: 2290915664227311398}
   - component: {fileID: 6381778375395461501}
   - component: {fileID: 5774475181012146433}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube.307
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -793,7 +793,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5914983553496724789}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: LegR
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -828,7 +828,7 @@ GameObject:
   - component: {fileID: 3915244402705613181}
   - component: {fileID: 3007585217932606372}
   - component: {fileID: 6401171622146515136}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Healthbar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -928,7 +928,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5036734619916518183}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: ArmR
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -963,7 +963,7 @@ GameObject:
   - component: {fileID: 3394921288910420772}
   - component: {fileID: 5086805385106341796}
   - component: {fileID: 5989776652726456543}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Healthbarfill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1039,7 +1039,7 @@ GameObject:
   - component: {fileID: 2447482439951060119}
   - component: {fileID: 6831391020230284687}
   - component: {fileID: 1334378160710403392}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: LevelIndicator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1188,7 +1188,7 @@ GameObject:
   - component: {fileID: 5833511786316625032}
   - component: {fileID: 3295857727602384154}
   - component: {fileID: 7626024740863939087}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube.306
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1276,7 +1276,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4330203604493134491}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: LegL
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1308,7 +1308,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7324792621726026012}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1342,7 +1342,7 @@ GameObject:
   - component: {fileID: 7681147375147896441}
   - component: {fileID: 4618030514586771222}
   - component: {fileID: 8789573819166570254}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube.305
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1430,7 +1430,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6469073974650463941}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Torso
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1465,7 +1465,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8951612237479436672}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Sword
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1502,7 +1502,7 @@ GameObject:
   - component: {fileID: 4671475220719455036}
   - component: {fileID: 1134937234295815029}
   - component: {fileID: 6335207232703399942}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube.310
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1592,7 +1592,7 @@ GameObject:
   - component: {fileID: 2555484657651160304}
   - component: {fileID: 3550635828945305989}
   - component: {fileID: 2078600080137972539}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube.429
   m_TagString: Untagged
   m_Icon: {fileID: 0}

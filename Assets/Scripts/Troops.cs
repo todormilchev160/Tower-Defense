@@ -90,10 +90,20 @@ public class Troops : MonoBehaviour
             currentEnemy.transform.position
         );
 
-        if (distance <= engagementDistance)
-        {
-            StartFight();
-        }
+NavMeshAgent enemyAgent =
+    currentEnemy.GetComponent<NavMeshAgent>();
+
+float effectiveDistance = engagementDistance + agent.radius;
+
+if (enemyAgent != null)
+{
+    effectiveDistance += enemyAgent.radius;
+}
+
+if (distance <= effectiveDistance)
+{
+    StartFight();
+}
         else
         {
             if (agent.enabled && agent.isOnNavMesh)
