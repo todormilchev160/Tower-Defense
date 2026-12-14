@@ -41,6 +41,7 @@ public class WaveSpawner : MonoBehaviour
     public NewCameraMovement camera;
     public GameObject gameUI;
     public GameObject tutorialButton;
+    public GameObject dialogueWindow;
 
     public static float clocktime;
     private float maxClockTime;

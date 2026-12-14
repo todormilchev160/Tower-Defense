@@ -5,14 +5,20 @@ public class EnemyWalk : MonoBehaviour
 {
     [SerializeField] private string destinationTag = "EnemyDestination";
 
-    [Header("NavMesh Areas")]
-    [SerializeField]
-    private string[] availableAreas =
+    [System.Serializable]
+    public class WeightedArea
     {
-        "Shortcut1",
-        "Shortcut2",
-        "Shortcut3",
-        "Shortcut4"
+        public string areaName;
+        [Min(0f)] public float weight = 1f;
+    }
+
+    [Header("NavMesh Areas")]
+    [SerializeField] private WeightedArea[] availableAreas =
+    {
+        new WeightedArea { areaName = "Shortcut1", weight = 50f },
+        new WeightedArea { areaName = "Shortcut2", weight = 20f },
+        new WeightedArea { areaName = "Shortcut3", weight = 20f },
+        new WeightedArea { areaName = "Shortcut4", weight = 10f }
     };
 
     [Range(0f, 1f)]
@@ -44,28 +50,50 @@ public class EnemyWalk : MonoBehaviour
         // Always allow the default Walkable area.
         agent.areaMask = 1 << walkableIndex;
 
-        // Chance to unlock one additional area.
-        if (Random.value < areaSelectionChance && availableAreas.Length > 0)
-        {
-            int randomIndex = Random.Range(0, availableAreas.Length);
-
-            string selectedArea = availableAreas[randomIndex];
-
-            int areaIndex = NavMesh.GetAreaFromName(selectedArea);
-
-            if (areaIndex == -1)
-            {
-                Debug.LogError("NavMesh area not found: " + selectedArea);
-                return;
-            }
-
-            agent.areaMask |= 1 << areaIndex;
-
-            Debug.Log(gameObject.name + " unlocked " + selectedArea);
-        }
-        else
+        if (Random.value >= areaSelectionChance ||
+            availableAreas.Length == 0)
         {
             Debug.Log(gameObject.name + " can only use Walkable");
+            return;
+        }
+
+        // Calculate the total weight.
+        float totalWeight = 0f;
+
+        foreach (WeightedArea area in availableAreas)
+        {
+            totalWeight += Mathf.Max(0f, area.weight);
+        }
+
+        if (totalWeight <= 0f)
+            return;
+
+        float randomValue = Random.Range(0f, totalWeight);
+
+        // Select a shortcut based on its weight.
+        foreach (WeightedArea area in availableAreas)
+        {
+            if (area.weight <= 0f)
+                continue;
+
+            randomValue -= area.weight;
+
+            if (randomValue <= 0f)
+            {
+                int areaIndex = NavMesh.GetAreaFromName(area.areaName);
+
+                if (areaIndex == -1)
+                {
+                    Debug.LogError("NavMesh area not found: " + area.areaName);
+                    return;
+                }
+
+                agent.areaMask |= 1 << areaIndex;
+
+                Debug.Log(gameObject.name + " unlocked " + area.areaName);
+
+                return;
+            }
         }
     }
 
