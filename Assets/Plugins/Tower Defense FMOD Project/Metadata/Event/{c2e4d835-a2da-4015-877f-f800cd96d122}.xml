@@ -145,13 +145,13 @@
 	<object class="MixerBusPanner" id="{3fdd9afc-4306-48ef-9137-22d8491e66a8}" />
 	<object class="SFXReverbEffect" id="{729c8af0-c00b-4118-8896-d28be1a41acd}">
 		<property name="decayTime">
-			<value>3400</value>
+			<value>290</value>
 		</property>
 		<property name="lowShelfGain">
-			<value>2.5</value>
+			<value>8.5</value>
 		</property>
 		<property name="highCut">
-			<value>2400</value>
+			<value>2500</value>
 		</property>
 		<property name="dryLevel">
 			<value>1</value>
