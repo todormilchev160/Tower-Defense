@@ -3564,6 +3564,69 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 57be2b20aeaa18c41bb4bbb7e090235f, type: 3}
+--- !u!1 &614196885
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 614196886}
+  - component: {fileID: 614196887}
+  m_Layer: 0
+  m_Name: Soundtrack
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &614196886
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 614196885}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1126462436}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &614196887
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 614196885}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioEventEmitter
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -1097213748
+      Data2: 1244287052
+      Data3: 2049237665
+      Data4: 1157253013
+    Path: event:/Level2
+  Event: 
+  EventPlayTrigger: 1
+  EventStopTrigger: 2
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1001 &620279543
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5383,7 +5446,6 @@ MonoBehaviour:
     - {fileID: 605666533674246333, guid: f879695b8a28d0e42aefd22a4ff486d1, type: 3}
     - {fileID: 605666533674246333, guid: f879695b8a28d0e42aefd22a4ff486d1, type: 3}
     - {fileID: 605666533674246333, guid: f879695b8a28d0e42aefd22a4ff486d1, type: 3}
-    - {fileID: 605666533674246333, guid: 15ddb1123d60c9b42a6d788603e45de9, type: 3}
     timeBetweenEnemies: 1.5
   - enemies:
     - {fileID: 605666533674246333, guid: f879695b8a28d0e42aefd22a4ff486d1, type: 3}
@@ -5809,16 +5871,19 @@ MonoBehaviour:
   - waveNumber: 1
     healthBarObject: {fileID: 1149927833}
     healthBarFill: {fileID: 745656661}
+    dialoguePanel: {fileID: 1624142469}
+    dialogueDuration: 5
   - waveNumber: 12
     healthBarObject: {fileID: 482035318}
     healthBarFill: {fileID: 66261404}
+    dialoguePanel: {fileID: 1953176016}
+    dialogueDuration: 5
   objectToDisable: {fileID: 1278012343}
   panel: {fileID: 1149927833}
   waveToShowPanel: 2
   camera: {fileID: 228079818}
   gameUI: {fileID: 6720398076216052556}
   tutorialButton: {fileID: 688977952}
-  dialogueWindow: {fileID: 1624142469}
 --- !u!4 &892077369
 Transform:
   m_ObjectHideFlags: 0
@@ -6946,7 +7011,8 @@ Transform:
   m_LocalPosition: {x: 0.89451, y: -0, z: 5.44916}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 614196886}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1131774296
@@ -11150,6 +11216,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1953176016 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5546268023299596331, guid: d7a2e41ad23481743be0aba1349ac3c2, type: 3}
+  m_PrefabInstance: {fileID: 7898968577554040842}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1958860596
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15678,6 +15749,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1679841235}
+    - target: {fileID: 1269698055812716149, guid: d7a2e41ad23481743be0aba1349ac3c2, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 965e14b5019bf624ca6969727d6a34fb, type: 3}
     - target: {fileID: 1581404276522987549, guid: d7a2e41ad23481743be0aba1349ac3c2, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -15698,6 +15773,30 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4945624262540716594, guid: d7a2e41ad23481743be0aba1349ac3c2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5045537334449464578, guid: d7a2e41ad23481743be0aba1349ac3c2, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5045537334449464578, guid: d7a2e41ad23481743be0aba1349ac3c2, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.0588236
+      objectReference: {fileID: 0}
+    - target: {fileID: 5045537334449464578, guid: d7a2e41ad23481743be0aba1349ac3c2, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.0588236
+      objectReference: {fileID: 0}
+    - target: {fileID: 5045537334449464578, guid: d7a2e41ad23481743be0aba1349ac3c2, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 1011.739
+      objectReference: {fileID: 0}
+    - target: {fileID: 5045537334449464578, guid: d7a2e41ad23481743be0aba1349ac3c2, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5546268023299596331, guid: d7a2e41ad23481743be0aba1349ac3c2, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -15716,7 +15815,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7077671338855706171, guid: d7a2e41ad23481743be0aba1349ac3c2, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 1015
+      value: 1025.614
       objectReference: {fileID: 0}
     - target: {fileID: 7077671338855706171, guid: d7a2e41ad23481743be0aba1349ac3c2, type: 3}
       propertyPath: m_ConstrainProportionsScale
@@ -15740,7 +15839,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7489629987682625703, guid: d7a2e41ad23481743be0aba1349ac3c2, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 1015
+      value: 1025.614
       objectReference: {fileID: 0}
     - target: {fileID: 7489629987682625703, guid: d7a2e41ad23481743be0aba1349ac3c2, type: 3}
       propertyPath: m_ConstrainProportionsScale

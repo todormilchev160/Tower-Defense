@@ -133,6 +133,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyWalk
   destinationTag: EnemyDestination
+  availableAreas:
+  - areaName: Shortcut1
+    weight: 50
+  - areaName: Shortcut2
+    weight: 20
+  - areaName: Shortcut3
+    weight: 20
+  - areaName: Shortcut4
+    weight: 10
+  areaSelectionChance: 0.5
 --- !u!114 &3495945575708116933
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -194,6 +204,7 @@ MonoBehaviour:
   extraSpawnDelay: 0
   maxHealth: 500
   isLastEnemy: 0
+  boss: 0
   amountOfMoney: 300
   healthbarFill: {fileID: 237200680995481070}
   damageText: {fileID: 370989567079979475}
@@ -706,7 +717,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 66.66667, y: 135}
-  m_SizeDelta: {x: 200, y: 50}
+  m_SizeDelta: {x: 240, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2701041329428209365
 CanvasRenderer:
@@ -736,7 +747,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Level 1
+  m_text: 'Level 1 '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d8936d0075623fe46b57e11c93d8fc02, type: 2}
   m_sharedMaterial: {fileID: -2005412046633098615, guid: d8936d0075623fe46b57e11c93d8fc02, type: 2}

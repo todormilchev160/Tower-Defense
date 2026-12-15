@@ -208,6 +208,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyWalk
   destinationTag: EnemyDestination
+  availableAreas:
+  - areaName: Shortcut1
+    weight: 50
+  - areaName: Shortcut2
+    weight: 20
+  - areaName: Shortcut3
+    weight: 20
+  - areaName: Shortcut4
+    weight: 10
+  areaSelectionChance: 0.5
 --- !u!114 &3495945575708116933
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -269,6 +279,7 @@ MonoBehaviour:
   extraSpawnDelay: 0
   maxHealth: 5
   isLastEnemy: 0
+  boss: 0
   amountOfMoney: 5
   healthbarFill: {fileID: 3505770434804920049}
   damageText: {fileID: 1316672926223078656}
@@ -738,7 +749,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Level 1
+  m_text: Kobold
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d8936d0075623fe46b57e11c93d8fc02, type: 2}
   m_sharedMaterial: {fileID: -2005412046633098615, guid: d8936d0075623fe46b57e11c93d8fc02, type: 2}

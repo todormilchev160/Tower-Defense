@@ -133,10 +133,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyWalk
   destinationTag: EnemyDestination
   availableAreas:
-  - Shortcut1
-  - Shortcut2
-  - Shortcut3
-  - Shortcut4
+  - areaName: Shortcut1
+    weight: 50
+  - areaName: Shortcut2
+    weight: 20
+  - areaName: Shortcut3
+    weight: 20
+  - areaName: Shortcut4
+    weight: 10
   areaSelectionChance: 0.5
 --- !u!114 &3495945575708116933
 MonoBehaviour:
@@ -715,7 +719,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 39.33, y: 135}
-  m_SizeDelta: {x: 200, y: 50}
+  m_SizeDelta: {x: 240, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &9059510515539402955
 CanvasRenderer:
@@ -745,7 +749,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Level 1
+  m_text: Level 2 Goblin
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d8936d0075623fe46b57e11c93d8fc02, type: 2}
   m_sharedMaterial: {fileID: -2005412046633098615, guid: d8936d0075623fe46b57e11c93d8fc02, type: 2}
